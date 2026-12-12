@@ -220,7 +220,7 @@ private theorem root_identity (z : ℤ) (x : Fin 3 → ℤ) :
   simp only [moment, Fin.sum_univ_three, pow_one]
   ring
 
-private theorem common_of_equal (x y : Fin 3 → ℤ)
+theorem common_of_equal (x y : Fin 3 → ℤ)
     (h₁ : moment x 1 = moment y 1) (h₂ : moment x 2 = moment y 2)
     (h₃ : moment x 3 = moment y 3) : ∃ i, x 0 = y i := by
   have h := root_identity (x 0) x

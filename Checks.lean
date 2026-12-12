@@ -19,6 +19,10 @@ import PolynomialSums
 #print axioms Exceptional.outside_bound
 #print axioms Exceptional.classify
 #print axioms Exceptional.finite_bound
+#print axioms SharpCubic.upper
+#print axioms SharpCubic.attain
+#print axioms SharpCubic.largest_start
+#print axioms SharpCubic.six_distinct
 
 example : (122 : ℤ)^3 + 138^3 + 142^3 = 127^3 + 129^3 + 146^3 := by norm_num
 
