@@ -65,7 +65,7 @@ private theorem zero_dvd (m : ℤ) (x : Fin 3 → ℤ) (hx : Fits (4*m) x)
   · rw [h]; exact dvd_zero _
   · rw [h]; exact dvd_mul_left _ _
 
-private theorem parity (x : Fin 3 → ℤ) : 2 ∣ moment x 2 - moment x 1 := by
+theorem parity (x : Fin 3 → ℤ) : 2 ∣ moment x 2 - moment x 1 := by
   unfold moment
   rw [← sum_sub_distrib]
   apply dvd_sum
@@ -75,7 +75,7 @@ private theorem parity (x : Fin 3 → ℤ) : 2 ∣ moment x 2 - moment x 1 := by
   · exact ⟨2*a^2-a,by rw [ha]; ring⟩
   · exact ⟨2*a^2+a,by rw [ha]; ring⟩
 
-private theorem first_equal (b H : ℤ) (hH : 1 ≤ H) (hb : 4*H^2 < b)
+theorem first_equal (b H : ℤ) (hH : 1 ≤ H) (hb : 4*H^2 < b)
     (x y : Fin 3 → ℤ) (hx : Fits H x) (hy : Fits H y)
     (e : 3*b^2*(moment x 1-moment y 1) + 3*b*(moment x 2-moment y 2) +
       (moment x 3-moment y 3) = 0) : moment x 1 = moment y 1 := by

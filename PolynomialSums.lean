@@ -4,3 +4,5 @@ import PolynomialSums.Shifts
 import PolynomialSums.Exceptional
 import PolynomialSums.Reduction
 import PolynomialSums.SharpCubic
+import PolynomialSums.LocalCount
+import PolynomialSums.Envelope
