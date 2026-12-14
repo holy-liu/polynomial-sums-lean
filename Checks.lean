@@ -37,6 +37,41 @@ import PolynomialSums
 #print axioms SharpCubic.local_bound
 #print axioms SharpCubic.product_options
 #print axioms SharpCubic.critical_bound
+#print axioms SharpCubic.defect_bound
+#print axioms SharpCubic.defect_dvd
+#print axioms SharpCubic.sum_rigid
+#print axioms SharpCubic.quadratic_family
+#print axioms SharpCubic.quadratic_sharp
+#print axioms SharpCubic.balanced_bound
+#print axioms SharpCubic.window_bound
+#print axioms SharpCubic.critical_full
+#print axioms SharpCubic.spread_defect
+#print axioms SharpCubic.stability
+#print axioms SharpCubic.sorted_unique
+#print axioms SharpCubic.unbalanced_bound
+#print axioms SharpCubic.transition_bound
+#print axioms SharpCubic.forced_triple
+#print axioms SharpCubic.second_order_sorted
+#print axioms SharpCubic.second_order
+#print axioms SharpCubic.last_unique
+#print axioms SharpCubic.pell_next
+#print axioms SharpCubic.pell_collision
+#print axioms SharpCubic.square_root_lower
+#print axioms SharpCubic.optimal_upper_sorted
+#print axioms SharpCubic.optimal_upper
+#print axioms SharpCubic.limit_family
+#print axioms SharpCubic.limit_excess
+#print axioms SharpCubic.optimal_lower
+
+example : SharpCubic.Unequal 305532 1660 := by
+  have h := SharpCubic.limit_family 0 (by decide)
+  norm_num [SharpCubic.limitWidth,SharpCubic.limitStart] at h
+  exact h
+
+example : SharpCubic.Unequal 10351 307 := by
+  have h := (SharpCubic.quadratic_family 7 (by decide)).1
+  norm_num at h
+  exact h
 
 example : IsGreatest {b : ℤ | SharpCubic.Hit b 147} 97865 := by
   have s : SharpCubic.Special 36 147 := ⟨6, by norm_num, Or.inr (Or.inr ⟨rfl,rfl⟩)⟩

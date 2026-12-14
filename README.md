@@ -8,7 +8,21 @@ $$
 
 本项目包含平移参数的精确上界、短区间上的排除定理、达到临界尺度的构造，以及控制全部有序解数的条件定理。**尚未证明任意集合上的六阶矩目标，也未证明哥德巴赫猜想。** 此处没有提出学术优先权主张。
 
-## 三立方等和的精确区间边界
+## 六数互异、普通和不同的三立方等和
+
+在 $[b,b+H]$ 中选择六个互不相同的正整数，分成两组三元组，要求立方和相等而普通和不同。设 $b,H$ 为正整数，记 $Z=18b-2H^2+7H$。
+
+| 结果 | 范围 | 核验 |
+| --- | --- | --- |
+| $Z<\sqrt{H/2}-26$ | 所有 $H\ge256$ 的解 | [Lean 上界](PolynomialSums/Limit.lean) |
+| $Z>\sqrt{H/2}-33$ | 一个宽度无界的多项式族 | [Lean 构造](PolynomialSums/Limit.lean) |
+| $Z\ge-36$ 时每对 $b,H$ 至多一组解，忽略排列和交换 | $H\ge256$ | [Lean 唯一性](PolynomialSums/SecondOrder.lean) |
+
+前两条确定了 $Z/\sqrt H$ 沿可行解的上极限为 $1/\sqrt2$。再用整数参数消元，可以把 $Z-\sqrt{H/2}$ 的上极限确定为 $-523/16$，这一步为**纸笔证明**。详见[上界与构造](SecondOrder.md)、[常数项推导](ConstantTerm.md)和[端点集中及计数](Transition.md)。
+
+例如 $H=1660$、$b=305532$。将 $(537,562,568)$ 和 $(0,1,1660)$ 同时加上 $b$，得到两组三元组，立方和相等，普通和恰好相差 6。在仓库根目录运行 `python boundary.py 307 547 1660` 可枚举这些宽度在 $Z\ge-36$ 范围内的解。运行 `python check_defect.py` 可复核整数验算。
+
+## 允许普通和相等时的精确区间边界
 
 在整数区间 $[b,b+H]$ 中寻找两组三元组，要求立方和相等，且两组不共享数值。组内允许重复。记满足这些条件的最大整数起点为 $F(H)$。
 
@@ -35,13 +49,13 @@ $$
 
 ## 临界宽度内的有序解计数
 
-若 $b>4H^2$ 且 $H^3<64b$，对区间 $[b,b+H]$ 的任意整数子集，两侧不共享数值的有序三立方等和解数至多为
+若 $H\ge1$ 且 $H^3<64b$，对区间 $[b,b+H]$ 的任意整数子集，两侧不共享数值的有序三立方等和解数至多为
 
 $$
 72\sum_{h=1}^H\left(\tau(\lfloor 2b/h\rfloor+2)+\tau(\lfloor 2b/h\rfloor+3)\right).
 $$
 
-这里 $\tau$ 是正约数个数。Lean 定理 `SharpCubic.critical_bound` 按两组有序因数对的并集计数。借助初等约数界可推出 $O_\varepsilon(H^{1+\varepsilon})$，见[第五节的纸笔推论](Frontier.md#五临界范围内按跨度计数)。
+这里 $\tau$ 是正约数个数。Lean 定理 `SharpCubic.critical_full` 按两组有序因数对的并集计数。借助初等约数界可推出 $O_\varepsilon(H^{1+\varepsilon})$，见[第五节的纸笔推论](Frontier.md#五临界范围内按跨度计数)。
 
 ## 两个可以直接检验的例子
 
@@ -56,6 +70,9 @@ $$
 | [Span.lean](PolynomialSums/Span.lean) 和 [Frontier.lean](PolynomialSums/Frontier.lean) | `SharpCubic.normalize` 确定两个端点的位置，`SharpCubic.largest_iff` 把极值问题化为因数枚举。 |
 | [Envelope.lean](PolynomialSums/Envelope.lean) | `SharpCubic.envelope` 和 `envelope_iff` 证明三个余数类的上界与取等条件。 |
 | [Endpoints.lean](PolynomialSums/Endpoints.lean) 和 [LocalCount.lean](PolynomialSums/LocalCount.lean) | `SharpCubic.endpoint_bound` 和 `local_bound` 通过最大公因数之和控制解数，包括两侧所有排列。 |
+| [Defect.lean](PolynomialSums/Defect.lean) 和 [Stability.lean](PolynomialSums/Stability.lean) | `sum_rigid` 证明 $H^2\le9b+2H+18$ 时普通和必相等。`stability` 和 `sorted_unique` 给出集中性和补全唯一性。 |
+| [BoundaryCount.lean](PolynomialSums/BoundaryCount.lean) | `transition_bound` 在普通和可以不等的范围内，用端点附近的元素数控制额外贡献。 |
+| [SecondOrder.lean](PolynomialSums/SecondOrder.lean)、[PellFamily.lean](PolynomialSums/PellFamily.lean) 和 [Limit.lean](PolynomialSums/Limit.lean) | `forced_triple`、`last_unique`、`pell_collision`、`optimal_upper` 和 `optimal_lower` 处理六数互异且普通和不同的情形。 |
 | [Shifts.lean](PolynomialSums/Shifts.lean) | `PowerShiftRigidity.at_most_two` 及 `total` 控制单对三元组和有限平移集合。`TripleShiftBudget.sharp_example` 给出两根例子。 |
 | [Intervals.lean](PolynomialSums/Intervals.lean) | `CubicProgressionHeight.height_box`、`interval_family` 和 `sharp_family` 给出三次幂限制与构造。`QuarticShortInterval.height_cases` 给出四次幂短区间限制。`PolynomialProgressionHeight.far_progression` 处理任意固定的次数至少为三的整系数多项式。 |
 | [Matching.lean](PolynomialSums/Matching.lean) | `MatchingReduction.hereditary_finite` 从互不共用下标的表示数推出所有子集的等和上界。`MatchingExtraction.extract` 给出同时处理有限多个多项式的子集抽取判据。 |
@@ -75,7 +92,7 @@ lake build
 lake env lean Checks.lean
 ```
 
-保留仓库中的 `lean-toolchain` 和 `lake-manifest.json`。`Checks.lean` 会列出 37 个主要定理所依赖的公理，并检查三个具体例子。独立项目仅导入 Mathlib 和本仓库模块。
+保留仓库中的 `lean-toolchain` 和 `lake-manifest.json`。`Checks.lean` 会列出 62 个主要定理所依赖的公理，并检查五个具体例子。独立项目仅导入 Mathlib 和本仓库模块。
 
 ## 与三立方和问题的关系
 

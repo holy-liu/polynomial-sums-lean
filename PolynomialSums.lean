@@ -6,3 +6,7 @@ import PolynomialSums.Reduction
 import PolynomialSums.SharpCubic
 import PolynomialSums.LocalCount
 import PolynomialSums.Envelope
+import PolynomialSums.BoundaryCount
+import PolynomialSums.SecondOrder
+import PolynomialSums.PellFamily
+import PolynomialSums.Limit

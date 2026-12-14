@@ -37,16 +37,12 @@ theorem anchor (b a p q r t c J : ℤ) (hs : a+p+q = r+t+c)
     linear_combination -2*he + 3*(2*b+p+(r+t+c-a-p))*hv
   omega
 
-theorem ordered (b H : ℤ) (hH : 1 ≤ H) (hb : 4*H^2 < b)
-    (x y : Fin 3 → ℤ) (hx : Fits H x) (hy : Fits H y)
+theorem ordered_of_sum (b H : ℤ) (pos : 0 < b)
+    (x y : Fin 3 → ℤ) (hx : Fits H x) (same : (∑ i, x i) = ∑ i, y i)
     (mx : Monotone x) (my : Monotone y) (lo : x 0 < y 0)
     (e : (∑ i, (b+x i)^3) = ∑ i, (b+y i)^3) :
     ∃ J, Pattern (b+x 0) (y 2-x 0) (x 1-x 0) (x 2-x 0) (y 0-x 0) (y 1-x 0) J := by
-  have eqn : 3*b^2*(moment x 1-moment y 1) + 3*b*(moment x 2-moment y 2) +
-      (moment x 3-moment y 3) = 0 := by
-    simp only [moment,Fin.sum_univ_three,pow_one] at e ⊢
-    linear_combination e
-  have hs := first_equal b H hH hb x y hx hy eqn
+  have hs : moment x 1 = moment y 1 := by simpa [moment] using same
   have dv := dvd_sub (parity x) (parity y)
   rw [hs, sub_sub_sub_cancel_right] at dv
   obtain ⟨J,hv⟩ := dv
@@ -56,7 +52,6 @@ theorem ordered (b H : ℤ) (hH : 1 ≤ H) (hb : 4*H^2 < b)
   have d := mx (show (1 : Fin 3) ≤ 2 by decide)
   have f := my (show (0 : Fin 3) ≤ 1 by decide)
   have g := my (show (1 : Fin 3) ≤ 2 by decide)
-  have pos : 0 < b := by nlinarith only [hb,sq_nonneg H]
   have jp : 0 < J := by
     have prod := anchor b (x 0) (x 1) (x 2) (y 0) (y 1) (y 2) J hs hv e
     have hp : 0 < (y 0-x 0)*(y 1-x 0)*(y 2-x 0) :=
@@ -76,6 +71,19 @@ theorem ordered (b H : ℤ) (hH : 1 ≤ H) (hb : 4*H^2 < b)
   refine ⟨J, by omega, by omega, by omega, by omega, by omega, by omega, ?_, jp, ?_⟩
   · linear_combination hv - 2*x 0*hs
   · linear_combination e
+
+theorem ordered (b H : ℤ) (hH : 1 ≤ H) (hb : 4*H^2 < b)
+    (x y : Fin 3 → ℤ) (hx : Fits H x) (hy : Fits H y)
+    (mx : Monotone x) (my : Monotone y) (lo : x 0 < y 0)
+    (e : (∑ i, (b+x i)^3) = ∑ i, (b+y i)^3) :
+    ∃ J, Pattern (b+x 0) (y 2-x 0) (x 1-x 0) (x 2-x 0) (y 0-x 0) (y 1-x 0) J := by
+  have eqn : 3*b^2*(moment x 1-moment y 1) + 3*b*(moment x 2-moment y 2) +
+      (moment x 3-moment y 3) = 0 := by
+    simp only [moment,Fin.sum_univ_three,pow_one] at e ⊢
+    linear_combination e
+  have hs := first_equal b H hH hb x y hx hy eqn
+  exact ordered_of_sum b H (by nlinarith [sq_nonneg H]) x y hx
+    (by simpa [moment] using hs) mx my lo e
 
 /-- Every collision in a sufficiently far interval has endpoint coordinates. -/
 theorem normalize (b H : ℤ) (hH : 1 ≤ H) (hb : 4*H^2 < b) (hit : Hit b H) :
